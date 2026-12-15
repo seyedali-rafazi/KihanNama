@@ -7,6 +7,7 @@ import { AppThemeProvider } from './theme/ThemeProvider'
 import AppLoader from './components/Loading/AppLoader'
 import Layout from './components/Layout/Layout'
 import PageFallback from './components/Loading/PageFallback'
+import PwaInstallPrompt from './components/PWA/PwaInstallPrompt'
 
 const HomePage = lazy(() => import('./pages/HomePage'))
 const SatellitesPage = lazy(() => import('./pages/SatellitesPage'))
@@ -31,6 +32,7 @@ function App() {
           <BrowserRouter>
             <LoadingProvider>
               <AppLoader />
+              <PwaInstallPrompt />
               <Suspense fallback={<PageFallback />}>
                 <Routes>
                   <Route element={<Layout />}>

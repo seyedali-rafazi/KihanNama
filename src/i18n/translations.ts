@@ -123,6 +123,10 @@ export const translations = {
     paginationShowing: 'Showing {from}–{to} of {total}',
     paginationPage: 'Page',
     satelliteLimitTitle: 'Satellite Limit (Max 10)',
+    pwaInstallTitle: 'Install KihanNama',
+    pwaInstallButton: 'Install',
+    pwaIosInstruction: 'Tap Share → Add to Home Screen',
+    pwaCloseAria: 'Close install prompt',
   },
   fa: {
     home: 'خانه',
@@ -246,6 +250,10 @@ export const translations = {
     paginationShowing: 'نمایش {from}–{to} از {total}',
     paginationPage: 'صفحه',
     satelliteLimitTitle: 'محدودیت ماهواره‌ها (حداکثر ۱۰)',
+    pwaInstallTitle: 'نصب کیهان‌نما',
+    pwaInstallButton: 'نصب',
+    pwaIosInstruction: 'Share ← Add to Home Screen',
+    pwaCloseAria: 'بستن پیام نصب',
   },
 } as const
 

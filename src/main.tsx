@@ -11,8 +11,12 @@ import '@fontsource/inter/500.css'
 import '@fontsource/inter/600.css'
 import '@fontsource/inter/700.css'
 import App from './App'
+import { initPwaListeners, registerServiceWorker } from './utils/pwa'
 import './index.css'
 import 'cesium/Build/Cesium/Widgets/widgets.css'
+
+initPwaListeners()
+registerServiceWorker()
 
 const ionToken = import.meta.env.VITE_CESIUM_ION_TOKEN
 if (ionToken) {
