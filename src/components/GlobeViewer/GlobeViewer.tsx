@@ -28,6 +28,12 @@ import { useLoading } from '../../context/LoadingContext'
 import { useLanguage } from '../../context/LanguageContext'
 
 const MAX_VISIBLE_SATELLITES = 10
+const VIEWER_CONTEXT_OPTIONS = {
+  webgl: {
+    antialias: true,
+    powerPreference: 'high-performance' as const,
+  },
+}
 
 function GlobeViewer() {
   const theme = useTheme()
@@ -72,9 +78,10 @@ function GlobeViewer() {
 
   useEffect(() => {
     const viewer = viewerRef.current?.cesiumElement
-    if (!viewer) return
+    if (!viewer || viewer.isDestroyed()) return
 
     viewer.resolutionScale = Math.min(window.devicePixelRatio || 1, 2)
+    viewer.scene.msaaSamples = 4
     viewer.scene.globe.maximumScreenSpaceError = 1.5
     viewer.scene.globe.depthTestAgainstTerrain = true
     if (viewer.scene.postProcessStages.fxaa) {
@@ -87,7 +94,7 @@ function GlobeViewer() {
 
     const applyHomeView = () => {
       const viewer = viewerRef.current?.cesiumElement
-      if (!viewer) {
+      if (!viewer || viewer.isDestroyed()) {
         raf = requestAnimationFrame(applyHomeView)
         return
       }
@@ -108,8 +115,10 @@ function GlobeViewer() {
 
     const waitForViewer = () => {
       const viewer = viewerRef.current?.cesiumElement
-      if (viewer && !marked) {
+      if (viewer && !viewer.isDestroyed() && !marked) {
         marked = true
+        viewer.resolutionScale = Math.min(window.devicePixelRatio || 1, 2)
+        viewer.scene.msaaSamples = 4
         applyMapType(viewer, mapType)
         markReady('map')
         return
@@ -123,21 +132,21 @@ function GlobeViewer() {
 
   useEffect(() => {
     const viewer = viewerRef.current?.cesiumElement
-    if (!viewer) return
+    if (!viewer || viewer.isDestroyed()) return
     applyMapType(viewer, mapType)
   }, [mapType])
 
   useEffect(() => {
     const viewer = viewerRef.current?.cesiumElement
     const dataSource = dataSourceRef.current
-    if (viewer) viewer.clock.multiplier = settings.animationSpeed
+    if (viewer && !viewer.isDestroyed()) viewer.clock.multiplier = settings.animationSpeed
     if (dataSource) applyEntitySettings(dataSource, settings, visibility)
   }, [settings, visibility])
 
   const handleCzmlLoad = useCallback((dataSource: CesiumCzmlDataSource) => {
     dataSourceRef.current = dataSource
     const viewer = viewerRef.current?.cesiumElement
-    if (!viewer) return
+    if (!viewer || viewer.isDestroyed()) return
 
     viewer.clock.shouldAnimate = true
     viewer.clock.multiplier = settings.animationSpeed
@@ -264,6 +273,8 @@ function GlobeViewer() {
         timeline={false}
         navigationHelpButton={false}
         vrButton={false}
+        msaaSamples={4}
+        contextOptions={VIEWER_CONTEXT_OPTIONS}
         scene3DOnly
       >
         <Globe enableLighting depthTestAgainstTerrain />
