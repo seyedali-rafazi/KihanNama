@@ -1,11 +1,16 @@
-# KihanNama (کیهان‌نما)
+<div align="center">
+  <img src="public/Orbiting%20Earth%20Emblem.png" alt="KihanNama — Orbiting Earth Emblem" width="160" />
 
-**KihanNama** is an interactive, full-stack 3D aerospace and space exploration platform for tracking satellites in orbit, visualizing orbital mechanics, and exploring comprehensive catalogs of launch vehicles, orbital space stations, and terrestrial ground stations. Built with **React 19**, **CesiumJS**, and **FastAPI**, it features full bilingual localization for English and Persian (Farsi) with complete RTL layout support.
+  # KihanNama (کیهان‌نما)
+
+  **Interactive 3D Aerospace, Satellite Tracking & Space Exploration Platform**
+
+  🌐 **Live Website:** [kihannama.ir](https://www.kihannama.ir/) &nbsp;|&nbsp; 📡 **Interactive API Docs:** [kihannama-backend.vercel.app/docs](https://kihannama-backend.vercel.app/docs)
+</div>
 
 ---
 
-🌐 **Live Website:** [kihannama.ir](https://www.kihannama.ir/)  
-📡 **Interactive API Docs:** [kihannama-backend.vercel.app/docs](https://kihannama-backend.vercel.app/docs)
+**KihanNama** is an interactive, full-stack 3D aerospace and space exploration platform for tracking satellites in orbit, visualizing orbital mechanics, and exploring comprehensive catalogs of launch vehicles, orbital space stations, and terrestrial ground stations. Built with **React 19**, **CesiumJS**, and **FastAPI**, it features full bilingual localization for English and Persian (Farsi) with complete RTL layout support and installable **PWA** capabilities.
 
 ---
 
@@ -44,13 +49,18 @@ A unified dual-mode catalog for orbital habitats and terrestrial support network
    - Visiting and docked spacecraft: Crew Dragon, Soyuz-MS, Shenzhou, Cygnus, and Progress-MS.
 2. **Ground Stations (`ground` mode):**
    - Deep space tracking stations (NASA Deep Space Network Goldstone, Madrid, Canberra).
-   - Major spaceports and launch complexes (Kennedy Space Center, Baikonur Cosmodrome, Guiana Space Centre, Guiana, Tanegashima).
+   - Major spaceports and launch complexes (Kennedy Space Center, Baikonur Cosmodrome, Guiana Space Centre, Tanegashima).
    - Regional filters: Americas, Europe, Asia, and Middle East.
 
 ### 🌐 Internationalization (i18n) & Accessibility
 - **Bilingual Interface:** Seamless instant toggle between **English** and **Persian (Farsi)** without page reload.
 - **Native RTL / LTR:** Bi-directional layout engine driven by `@mui/stylis-plugin-rtl` with tailored typography (**Vazirmatn** for Persian, **Inter** for English).
 - **Centralized Dictionary:** All localization strings strictly typed and organized in `src/i18n/translations.ts`.
+
+### 📱 Progressive Web App (PWA)
+- **Installable Experience:** Full Web App Manifest (`public/site.webmanifest`) with standard and maskable icons derived from the **Orbiting Earth Emblem** brand mark.
+- **Smart Install Prompt:** Bilingual bottom install banner (`PwaInstallPrompt`) supporting native `beforeinstallprompt` installation on Chromium/Android and guided "Add to Home Screen" instructions on iOS Safari.
+- **Offline Shell & Caching:** Custom Service Worker (`public/sw.js`) providing network-first navigation fallback and stale-while-revalidate caching for static assets.
 
 ### ⚡ Performance & Polish
 - **Multi-Phase Splash Loader:** Animated splash screen that synchronizes progress across asset caching, UI readiness, map imagery, and orbital calculations.
@@ -107,7 +117,7 @@ kn/
 │   ├── requirements.txt             # Backend dependencies
 │   └── README.md                    # Backend documentation
 │
-├── public/                          # Static assets (favicons, icons, sitemap, robots)
+├── public/                          # Static assets (Orbiting Earth Emblem logo, favicons, PWA icons, sw.js, manifest, sitemap, robots)
 ├── src/                             # React Frontend
 │   ├── components/
 │   │   ├── Catalog/                 # Catalog cards, filters, and detail modals
@@ -117,7 +127,8 @@ kn/
 │   │   │   └── mapNavigator/        # Compass, zoom buttons, locate, Iran fly-to
 │   │   ├── Layout/                  # App shell with responsive Navbar
 │   │   ├── Loading/                 # Multi-step splash loader & route fallbacks
-│   │   ├── Navbar/                  # Top header, drawer navigation, language switcher
+│   │   ├── Navbar/                  # Top header, SiteLogo, drawer navigation, language switcher
+│   │   ├── PWA/                     # Install prompt banner (`PwaInstallPrompt`) for native & iOS
 │   │   └── Satellites/              # Satellite catalog card & filter controls
 │   ├── context/                     # LanguageContext (EN/FA) & LoadingContext
 │   ├── data/                        # Basemap configs & fallback catalog datasets
@@ -126,7 +137,7 @@ kn/
 │   ├── pages/                       # Route pages (Home, Satellites, Launchers, Stations)
 │   ├── theme/                       # MUI dark theme and RTL configuration
 │   ├── types/                       # Shared TypeScript interfaces
-│   ├── utils/                       # API clients, map providers, CZML builders
+│   ├── utils/                       # API clients, map providers, CZML builders, PWA utilities
 │   ├── App.tsx                      # App router and query client setup
 │   ├── index.css                    # Global base styles
 │   └── main.tsx                     # React root bootstrap
@@ -316,7 +327,7 @@ TypeScript ensures full compile-time validation for all translation keys.
 
 ## Deployment & Production
 
-- **Vercel:** Configured via `vercel.json` for single-page application routing, static caching, and seamless serverless proxy rewrites to the production backend (`https://kihannama-backend.vercel.app/api/:path*`).
+- **Vercel:** Configured via `vercel.json` for single-page application routing, PWA Service Worker / manifest response headers (`sw.js`, `site.webmanifest`), and seamless serverless proxy rewrites to the production backend (`https://kihannama-backend.vercel.app/api/:path*`).
 - **SEO Automation:** Built-in Vite plugin transforms meta tags and automatically outputs an up-to-date `sitemap.xml` and `robots.txt` matching `VITE_SITE_URL`.
 
 ---

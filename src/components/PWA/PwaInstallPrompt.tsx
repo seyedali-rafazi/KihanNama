@@ -124,14 +124,14 @@ function PwaInstallPrompt() {
         >
           <Box
             component="img"
-            src="/pwa-192x192.png"
+            src="/pwa-192x192.png?v=6"
             alt={t('brand')}
             sx={{
               width: 32,
               height: 32,
               borderRadius: '8px',
               flexShrink: 0,
-              backgroundColor: '#0f1113',
+              backgroundColor: 'transparent',
             }}
           />
 

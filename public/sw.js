@@ -1,11 +1,12 @@
-const CACHE_NAME = 'kihannama-pwa-v1'
+const CACHE_NAME = 'kihannama-pwa-v3'
 const PRECACHE_URLS = [
   '/',
   '/index.html',
   '/site.webmanifest',
-  '/pwa-192x192.png',
-  '/pwa-512x512.png',
-  '/favicon.svg?v=4',
+  '/logo.png',
+  '/loader-earth.webp',
+  '/pwa-192x192.png?v=6',
+  '/pwa-512x512.png?v=6',
 ]
 
 self.addEventListener('install', (event) => {

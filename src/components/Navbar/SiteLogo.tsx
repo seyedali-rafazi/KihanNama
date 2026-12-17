@@ -25,11 +25,12 @@ export function SiteLogo({ brand, onClick }: SiteLogoProps) {
       <Box
         className="logo-mark"
         component="img"
-        src="/favicon.svg"
-        alt=""
+        src="/logo.png"
+        alt={brand}
         sx={{
-          width: 36,
-          height: 36,
+          width: 40,
+          height: 40,
+          objectFit: 'contain',
           transition: 'transform 0.2s ease',
           flexShrink: 0,
           display: 'block',
